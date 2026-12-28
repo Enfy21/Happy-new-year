@@ -170,6 +170,19 @@
   }
 
 
+  .countdown {
+   margin: 1.5rem auto 2rem;
+   font-size: 0.95rem;
+   color: rgba(255, 220, 190, 0.75);
+   letter-spacing: 0.03em;
+   font-weight: 300;
+ }
+   .countdown span {
+   color: #ffd166;
+   font-weight: 500;
+   font-variant-numeric: tabular-nums;
+ }
+
 
 /* ===== ГИРЛЯНДА ===== */
 .garland {
@@ -232,6 +245,10 @@
 
 <div class="container">
   <div class="badge">Рабочий чат</div>
+ 
+ <div class="countdown" id="countdown">
+  До Нового года осталось: <span id="timer">...</span>
+</div>
 
   <h1><span class="accent">С наступающим новым годом!</span></h1>
 
@@ -328,6 +345,36 @@ musicBtn.addEventListener('click', () => {
     bgMusic.pause();
     musicBtn.classList.remove('playing');
     musicText.textContent = 'Включить атмосферу';
+
+   function updateCountdown() {
+  const now = new Date();
+  let year = now.getFullYear();
+  let target = new Date(year + 1, 0, 1, 0, 0, 0); // 1 января следующего года
+  // Если сейчас ещё не наступил Новый год в этом году (например, декабрь)
+  // но мы хотим именно следующий — можно оставить как есть.
+  // Если сейчас январь и до следующего ещё далеко — тоже сработает.
+
+  const diff = target - now;
+  const el = document.getElementById('timer');
+  if (!el) return;
+
+  if (diff <= 0) {
+    el.textContent = 'С Новым годом! 🎉';
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  const pad = n => String(n).padStart(2, '0');
+  el.textContent = `${days} дн. ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+   
   }
 });
 </script>
