@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>С Новым годом, Полина!</title>
+<title>С Наступающим новым годом, Полина!</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: radial-gradient(ellipse at top, #1a1a2e 0%, #0f0f1a 50%, #000 100%);
-    color: #f5f5f7;
-    min-height: 100vh;
-    overflow-x: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-  }
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(ellipse at top, #1f3a2e 0%, #10241c 55%, #06120d 100%);
+  color: #f5f5f7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
 
   #snow {
     position: fixed;
@@ -168,44 +168,93 @@
     .subtitle { font-size: 1rem; }
     .wish-list { font-size: 0.95rem; }
   }
+
+
+
+/* ===== ГИРЛЯНДА ===== */
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 1rem;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.garland span {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 14px;
+  background: #ffd6a5;
+  box-shadow: 0 0 12px 3px rgba(255, 214, 165, 0.7);
+  animation: blink 2s ease-in-out infinite;
+}
+
+/* ниточка */
+.garland::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+}
+
+/* разные цвета и задержки */
+.garland span:nth-child(3n)   { background: #a8d8ff; box-shadow: 0 0 12px 3px rgba(168,216,255,0.7); animation-delay: 0.3s; }
+.garland span:nth-child(3n+1) { background: #ff8fab; box-shadow: 0 0 12px 3px rgba(255,143,171,0.7); animation-delay: 0.6s; }
+.garland span:nth-child(4n)   { background: #b8f2c9; box-shadow: 0 0 12px 3px rgba(184,242,201,0.7); animation-delay: 0.9s; }
+.garland span:nth-child(5n)   { animation-delay: 1.2s; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
 </style>
 </head>
 <body>
 
+<div class="garland" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
 <canvas id="snow"></canvas>
 
 <div class="container">
-  <div class="badge">31 декабря · Рабочий чат</div>
+  <div class="badge">Рабочий чат</div>
 
-  <h1>С Новым годом,<br><span class="accent">Полина!</span></h1>
+  <h1>С Наступающим новым годом,<br><span class="accent">Полина!</span></h1>
 
-  <div class="subtitle">
-    <p>Полина, желаю, чтобы в новом году <strong>дедлайны</strong> приходили только к тем, кто их заслужил, а <strong>«срочно»</strong> — только в личке от друзей.</p>
-    <p>Пусть <strong>«созвонимся на пять минут»</strong> действительно длится пять минут, а задачи закрываются быстрее, чем ты успеваешь открыть Excel.</p>
-  </div>
+ <div class="subtitle">
+  <p>Полина,<strong> спасибо</strong> тебе за твою работу.</p>
+  <p>Пусть новый год будет спокойным и добрым.</p>
+</div>
 
-  <ul class="wish-list">
-    <li>Кофе не остывает, пока ты отвечаешь на письма</li>
-    <li>«Надо подумать» всегда заканчивается решением</li>
-    <li>Отпуск согласован без комментариев</li>
-    <li>Новогодний корпоратив — без рабочих чатов</li>
-    <li>И хотя бы один день без слова «уточним»</li>
-  </ul>
+<ul class="wish-list">
+  <li>Аргон приходит ровно в назначенную дату — ни днём раньше, ни днём позже</li>
+  <li>Бухгалтерия не теряет накладные</li>
+  <li>Чай всегда горячий, а перерыв — неожиданно длинный</li>
+  <li>Коллеги звонят по делу, а не «просто уточнить», или лучше не звонят вообще</li>
+  <li>И хотя бы один спокойный день, когда никто не дёргает</li>
+</ul>
 
-  <button class="music-btn" id="musicBtn">
-    <span class="music-icon">🎵</span>
-    <span id="musicText">Включить атмосферу</span>
-  </button>
 
   <div class="footer">
-    Сделано с <span>коллегой</span> СТГ :)
+    Сделано с <span>♥</span> и без дедлайнов
   </div>
 </div>
 
-<audio id="bgMusic" loop>
-  <!-- Замените src на ссылку на вашу новогоднюю мелодию -->
-  <source src="https://cdn.pixabay.com/download/audio/2022/12/01/audio_0d2f3c1c7e.mp3?filename=magical-christmas-116030.mp3" type="audio/mpeg">
-</audio>
+
 
 <script>
 // ==================== СНЕГ ====================
@@ -264,10 +313,7 @@ function drawSnow() {
 }
 drawSnow();
 
-// ==================== МУЗЫКА ====================
-const musicBtn = document.getElementById('musicBtn');
-const musicText = document.getElementById('musicText');
-const bgMusic = document.getElementById('bgMusic');
+
 
 musicBtn.addEventListener('click', () => {
   if (bgMusic.paused) {
