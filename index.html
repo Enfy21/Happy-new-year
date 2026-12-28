@@ -302,7 +302,7 @@
   .side-line.right { right: 24px; }
   .side-line::before,
   .side-line::after {
-    content: '✦';
+    content: '';
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
@@ -417,7 +417,7 @@
 
   <p class="wish-title fade-item fade-4">Желаю, чтобы:</p>
   <ul class="wish-list fade-item fade-4">
-    <li>Аргон приходил ровно в назначенную дату — ни днём раньше, ни днём позже.</li>
+    <li>Аргон приходил ровно в назначенную дату.</li>
     <li>Бухгалтерия больше не теряла накладные.</li>
     <li>Не было расхождений по расходу.</li>
     <li>Коллеги звонят по делу, а не «просто уточнить».</li>
@@ -427,7 +427,7 @@
   <!-- Кнопка предсказания -->
   <div class="predict-wrap fade-item fade-5">
     <button class="predict-btn" id="predictBtn">
-      <span>🔮</span>
+      <span></span>
       <span id="predictBtnText">Узнать предсказание</span>
     </button>
     <div class="predict-card" id="predictCard"></div>
