@@ -110,42 +110,6 @@
     color: #ffd6a5;
     font-size: 0.8rem;
   }
-
-  .music-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.9rem 1.8rem;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 999px;
-    color: #fff;
-    font-size: 0.95rem;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
-  }
-
-  .music-btn:hover {
-    background: rgba(255,255,255,0.12);
-    border-color: rgba(255,255,255,0.3);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 40px rgba(168, 216, 255, 0.15);
-  }
-
-  .music-btn.playing {
-    background: rgba(255, 214, 165, 0.12);
-    border-color: rgba(255, 214, 165, 0.4);
-  }
-
-  .music-icon {
-    font-size: 1.1rem;
-    transition: transform 0.3s ease;
-  }
-
-  .music-btn.playing .music-icon {
-    animation: pulse 1.5s ease-in-out infinite;
   }
 
   @keyframes pulse {
@@ -245,10 +209,6 @@
 
 <div class="container">
   <div class="badge">Рабочий чат</div>
- 
- <div class="countdown" id="countdown">
-  До Нового года осталось: <span id="timer">...</span>
-</div>
 
   <h1><span class="accent">С наступающим новым годом!</span></h1>
 
@@ -257,6 +217,10 @@
   <p>Пусть новый год будет спокойным и добрым.</p>
 </div>
 
+ <div class="countdown" id="countdown">
+  До Нового года осталось: <span id="timer">...</span>
+</div>
+ 
 <p style="margin-bottom: 0.75rem; color: rgba(255,255,255,0.9); font-weight: 400;">Желаю, чтобы:</p>
 <ul class="wish-list">
   <li>Аргон приходил ровно в назначенную дату — ни днём раньше, ни днём позже.</li>
