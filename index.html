@@ -40,7 +40,7 @@
     z-index: 2;
     max-width: 720px;
     text-align: center;
-    padding-top: 2rem; /* Отступ от гирлянды */
+    padding-top: 2rem;
   }
 
   /* Поочерёдное появление — мягче и быстрее */
@@ -73,7 +73,6 @@
     margin-bottom: 1.2rem;
   }
 
-  /* Мягкое мерцание заголовка + новый шрифт */
   h1 {
     font-family: 'Unbounded', 'Manrope', sans-serif;
     font-size: clamp(2.2rem, 7vw, 4rem);
@@ -112,7 +111,6 @@
   .subtitle p { margin-bottom: 1rem; }
   .subtitle strong { color: #fff; font-weight: 500; }
 
-  /* Таймер + прогресс-бар */
   .countdown {
     margin: 1.5rem auto 0.8rem;
     font-size: 0.95rem;
@@ -161,7 +159,7 @@
     list-style: none;
     text-align: left;
     max-width: 460px;
-    margin: 0 auto 2.5rem;
+    margin: 0 auto 1.2rem; /* Подтянули кнопку ближе к списку */
     font-size: 1.05rem;
     color: rgba(255,255,255,0.75);
     font-weight: 300;
@@ -186,31 +184,33 @@
 
   /* ===== КНОПКА ПРЕДСКАЗАНИЯ ===== */
   .predict-wrap {
-    margin: 0 auto 2.5rem;
+    margin: 0 auto 2rem;
     text-align: center;
   }
 
   .predict-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.8rem 1.6rem;
-    background: rgba(255, 214, 165, 0.08);
-    border: 1px solid rgba(255, 214, 165, 0.35);
+    gap: 0.6rem;
+    padding: 1rem 2.2rem;
+    background: linear-gradient(135deg, rgba(255, 214, 165, 0.16), rgba(255, 143, 171, 0.12));
+    border: 1px solid rgba(255, 214, 165, 0.5);
     border-radius: 999px;
-    color: #ffd6a5;
-    font-size: 0.95rem;
+    color: #ffe2bd;
+    font-size: 1.05rem;
+    font-weight: 500;
     font-family: inherit;
     cursor: pointer;
     transition: all 0.3s ease;
     backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(255, 180, 120, 0.12);
   }
 
   .predict-btn:hover {
-    background: rgba(255, 214, 165, 0.16);
-    border-color: rgba(255, 214, 165, 0.6);
+    background: linear-gradient(135deg, rgba(255, 214, 165, 0.26), rgba(255, 143, 171, 0.2));
+    border-color: rgba(255, 214, 165, 0.8);
     transform: translateY(-2px);
-    box-shadow: 0 10px 30px rgba(255, 180, 120, 0.15);
+    box-shadow: 0 12px 36px rgba(255, 180, 120, 0.25);
   }
 
   .predict-btn:active {
@@ -241,7 +241,7 @@
   }
 
   .footer {
-    margin-top: 3rem;
+    margin-top: 2rem; /* Подтянули футер выше */
     font-size: 0.8rem;
     color: rgba(255,255,255,0.35);
     letter-spacing: 0.05em;
@@ -264,7 +264,7 @@
     position: relative;
     width: 10px; height: 10px;
     border-radius: 50%;
-    margin-top: 20px; /* Опущено ниже, чтобы не задевать бейдж */
+    margin-top: 20px;
     background: #ffd6a5;
     box-shadow: 0 0 12px 3px rgba(255, 214, 165, 0.7);
     animation: blink 2s ease-in-out infinite;
@@ -367,6 +367,7 @@
     .side-line { display: none; }
     .tea-cup { width: 52px; right: 1rem; bottom: 1rem; }
     .garland span:nth-child(n+11) { display: none; }
+    .predict-btn { padding: 0.9rem 1.8rem; font-size: 1rem; }
   }
 </style>
 </head>
