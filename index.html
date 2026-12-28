@@ -331,28 +331,18 @@ function drawSnow() {
 }
 drawSnow();
 
-
-
-musicBtn.addEventListener('click', () => {
-  if (bgMusic.paused) {
-    bgMusic.volume = 0.4;
-    bgMusic.play().catch(() => {
-      musicText.textContent = 'Не удалось загрузить';
-    });
-    musicBtn.classList.add('playing');
-    musicText.textContent = 'Музыка играет';
-  } else {
-    bgMusic.pause();
-    musicBtn.classList.remove('playing');
-    musicText.textContent = 'Включить атмосферу';
-
-   function updateCountdown() {
+// ==================== ТАЙМЕР ====================
+function updateCountdown() {
   const now = new Date();
-  let year = now.getFullYear();
-  let target = new Date(year + 1, 0, 1, 0, 0, 0); // 1 января следующего года
-  // Если сейчас ещё не наступил Новый год в этом году (например, декабрь)
-  // но мы хотим именно следующий — можно оставить как есть.
-  // Если сейчас январь и до следующего ещё далеко — тоже сработает.
+  const year = now.getFullYear();
+
+  // Следующий Новый год (1 января следующего года)
+  let target = new Date(year + 1, 0, 1, 0, 0, 0);
+
+  // Если сейчас ещё декабрь текущего года — считаем до ближайшего 1 января
+  if (now.getMonth() === 11) {
+    target = new Date(year + 1, 0, 1, 0, 0, 0);
+  }
 
   const diff = target - now;
   const el = document.getElementById('timer');
@@ -374,9 +364,6 @@ musicBtn.addEventListener('click', () => {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-   
-  }
-});
 </script>
 
 </body>
